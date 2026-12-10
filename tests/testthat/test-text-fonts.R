@@ -1,4 +1,7 @@
 test_that("variable font axes are reflected in output", {
+  # Output depends on how the system resolves variable font instances, which
+  # varies too much across machines (e.g. CRAN's check systems)
+  skip_on_cran()
   # Find an installed variable font; skip if the system has none
   families <- systemfonts::system_fonts()$family
   var_family <- NULL
