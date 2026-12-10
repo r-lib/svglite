@@ -1,3 +1,5 @@
+# svglite (development version)
+
 # svglite 2.3.0
 
 * `svglite()` and `svgstring()` now treat `bg = NA` as `bg = "transparent"` instead of failing with a cryptic error, fixing `ggsave()` of plots with a transparent background (#208)
