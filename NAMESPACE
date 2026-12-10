@@ -19,13 +19,15 @@ export(svgstring)
 export(xmlSVG)
 import(rlang)
 importFrom(lifecycle,deprecated)
-importFrom(systemfonts,add_fonts)
-importFrom(systemfonts,font_feature)
-importFrom(systemfonts,font_info)
-importFrom(systemfonts,fonts_as_import)
-importFrom(systemfonts,match_font)
-importFrom(systemfonts,register_font)
-importFrom(systemfonts,register_variant)
-importFrom(systemfonts,require_font)
+importFrom(systemfonts,
+  add_fonts,
+  font_feature,
+  font_info,
+  fonts_as_import,
+  match_font,
+  register_font,
+  register_variant,
+  require_font
+)
 importFrom(textshaping,text_width)
 useDynLib(svglite, .registration = TRUE)

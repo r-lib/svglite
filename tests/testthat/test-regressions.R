@@ -140,14 +140,21 @@ test_that("device recovers from errors in R callbacks", {
   # draw and the subsequent recovery must run as separate top-level
   # expressions. An interactive R session reading from stdin provides that.
   skip_on_cran()
-  skip_if_not_installed("pkgload")
 
   svg_out <- tempfile(fileext = ".svg")
   script <- tempfile(fileext = ".R")
+  # Under R CMD check the tests run from a copy inside svglite.Rcheck, not the
+  # source tree; load the installed package there and use pkgload otherwise
   pkg_root <- dirname(dirname(test_path()))
+  load_expr <- if (file.exists(file.path(pkg_root, "src"))) {
+    skip_if_not_installed("pkgload")
+    sprintf('pkgload::load_all("%s", quiet = TRUE)', pkg_root)
+  } else {
+    "library(svglite)"
+  }
   writeLines(
     c(
-      sprintf('pkgload::load_all("%s", quiet = TRUE)', pkg_root),
+      load_expr,
       'library(grid)',
       'drawDetails.errgrob <- function(x, recording) stop("boom in callback")',
       's <- svgstring()',

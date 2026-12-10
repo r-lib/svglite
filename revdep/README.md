@@ -2,8 +2,8 @@
 
 ## Failed to check (2)
 
-|package |version |error |warning |note |
-|:-------|:-------|:-----|:-------|:----|
-|ggsem   |?       |      |        |     |
-|SCpubr  |?       |      |        |     |
+|package   |version |error |warning |note |
+|:---------|:-------|:-----|:-------|:----|
+|SCpubr    |?       |      |        |     |
+|tidybayes |?       |      |        |     |
 

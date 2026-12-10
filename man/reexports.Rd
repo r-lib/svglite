@@ -16,6 +16,6 @@ These objects are imported from other packages. Follow the links
 below to see their documentation.
 
 \describe{
-  \item{systemfonts}{\code{\link[systemfonts]{add_fonts}}, \code{\link[systemfonts]{font_feature}}, \code{\link[systemfonts]{fonts_as_import}}, \code{\link[systemfonts]{register_font}}, \code{\link[systemfonts]{register_variant}}, \code{\link[systemfonts]{require_font}}}
+  \item{systemfonts}{\code{\link[systemfonts:add_fonts]{add_fonts()}}, \code{\link[systemfonts:font_feature]{font_feature()}}, \code{\link[systemfonts:fonts_as_import]{fonts_as_import()}}, \code{\link[systemfonts:register_font]{register_font()}}, \code{\link[systemfonts:register_variant]{register_variant()}}, \code{\link[systemfonts:require_font]{require_font()}}}
 }}
 
