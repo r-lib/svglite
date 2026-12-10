@@ -178,15 +178,23 @@ test_that("device recovers from errors in R callbacks", {
   # On Windows, R.exe is a wrapper that does not forward a redirected stdin to
   # the console program; Rterm.exe must be invoked directly instead
   r_bin <- if (.Platform$OS.type == "windows") "Rterm.exe" else "R"
+  stdout_f <- tempfile(fileext = ".out")
+  stderr_f <- tempfile(fileext = ".err")
   system2(
     file.path(R.home("bin"), r_bin),
     c("--no-save", "--interactive", "--vanilla"),
     stdin = script,
-    stdout = FALSE,
-    stderr = FALSE
+    stdout = stdout_f,
+    stderr = stderr_f
   )
 
-  expect_true(file.exists(svg_out))
+  if (!file.exists(svg_out)) {
+    fail(sprintf(
+      "svg output was not created.\n--- stdout ---\n%s\n--- stderr ---\n%s",
+      paste(readLines(stdout_f, warn = FALSE), collapse = "\n"),
+      paste(readLines(stderr_f, warn = FALSE), collapse = "\n")
+    ))
+  }
   x <- xml2::read_xml(paste(readLines(svg_out), collapse = "\n"))
   # The failed mask definition was discarded, but the earlier mask and the
   # text drawn after the error are present
