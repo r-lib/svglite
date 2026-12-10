@@ -20,6 +20,9 @@ Useful links:
 
 Authors:
 
+- Thomas Lin Pedersen <thomas.pedersen@posit.co>
+  ([ORCID](https://orcid.org/0000-0002-5147-4711))
+
 - Hadley Wickham <hadley@posit.co>
 
 - Lionel Henry <lionel@posit.co>
@@ -40,4 +43,5 @@ Other contributors:
 
 - Håkon Malmedal (Opacity code) \[contributor\]
 
-- Posit Software, PBC (03wc8by49) \[copyright holder, funder\]
+- Posit Software, PBC (ROR: 03wc8by49, `https://ror.org/03wc8by49`)
+  \[copyright holder, funder\]

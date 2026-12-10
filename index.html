@@ -12,8 +12,8 @@
 <link rel="manifest" href="site.webmanifest">
 <script src="deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
-<script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/Source_Sans_Pro-0.4.10/font.css" rel="stylesheet">
-<link href="deps/Source_Code_Pro-0.4.10/font.css" rel="stylesheet">
+<script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/Source_Sans_Pro-0.5.0/font.css" rel="stylesheet">
+<link href="deps/Source_Code_Pro-0.5.0/font.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="An SVG Graphics Device">
@@ -117,8 +117,8 @@
 <span><span class="co">#&gt; # A tibble: 2 × 6</span></span>
 <span><span class="co">#&gt;   expression          min   median `itr/sec` mem_alloc `gc/sec`</span></span>
 <span><span class="co">#&gt;   &lt;bch:expr&gt;     &lt;bch:tm&gt; &lt;bch:tm&gt;     &lt;dbl&gt; &lt;bch:byt&gt;    &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 svglite_test()   2.86ms   2.97ms      325.     709KB    5.28 </span></span>
-<span><span class="co">#&gt; 2 svg_test()       6.11ms   6.26ms      159.     224KB    0.638</span></span></code></pre></div>
+<span><span class="co">#&gt; 1 svglite_test()   2.12ms   2.23ms      442.    1007KB    5.36 </span></span>
+<span><span class="co">#&gt; 2 svg_test()       6.16ms   6.34ms      156.     224KB    0.625</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="file-size">File size<a class="anchor" aria-label="anchor" href="#file-size"></a>
@@ -127,7 +127,7 @@
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># svglite</span></span>
 <span><span class="fu">fs</span><span class="fu">::</span><span class="fu"><a href="https://fs.r-lib.org/reference/file_info.html" class="external-link">file_size</a></span><span class="op">(</span><span class="va">tmp1</span><span class="op">)</span></span>
-<span><span class="co">#&gt; 75K</span></span>
+<span><span class="co">#&gt; 75.1K</span></span>
 <span></span>
 <span><span class="co"># svg</span></span>
 <span><span class="fu">fs</span><span class="fu">::</span><span class="fu"><a href="https://fs.r-lib.org/reference/file_info.html" class="external-link">file_size</a></span><span class="op">(</span><span class="va">tmp2</span><span class="op">)</span></span>
@@ -141,7 +141,7 @@
 <span></span>
 <span><span class="co"># svglite - svgz</span></span>
 <span><span class="fu">fs</span><span class="fu">::</span><span class="fu"><a href="https://fs.r-lib.org/reference/file_info.html" class="external-link">file_size</a></span><span class="op">(</span><span class="va">tmp3</span><span class="op">)</span></span>
-<span><span class="co">#&gt; 9.45K</span></span></code></pre></div>
+<span><span class="co">#&gt; 9.46K</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="editability">Editability<a class="anchor" aria-label="anchor" href="#editability"></a>
