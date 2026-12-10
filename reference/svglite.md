@@ -153,6 +153,6 @@ updated by Matthieu Decorde <matthieu.decorde@ens-lyon.fr>
 svglite(tempfile("Rplots.svg"))
 plot(1:11, (-5:5)^2, type = "b", main = "Simple Example")
 dev.off()
-#> agg_record_1c9543f2a420 
+#> agg_record_1c836d3308d3 
 #>                       2 
 ```
