@@ -175,8 +175,11 @@ test_that("device recovers from errors in R callbacks", {
     script
   )
 
+  # On Windows, R.exe is a wrapper that does not forward a redirected stdin to
+  # the console program; Rterm.exe must be invoked directly instead
+  r_bin <- if (.Platform$OS.type == "windows") "Rterm.exe" else "R"
   system2(
-    file.path(R.home("bin"), "R"),
+    file.path(R.home("bin"), r_bin),
     c("--no-save", "--interactive", "--vanilla"),
     stdin = script,
     stdout = FALSE,
