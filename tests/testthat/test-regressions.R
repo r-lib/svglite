@@ -143,7 +143,7 @@ test_that("device recovers from errors in R callbacks", {
     function(x, recording) stop("boom in callback"),
     envir = globalenv()
   )
-  withr::defer(rm("drawDetails.errgrob", envir = globalenv()))
+  on.exit(rm("drawDetails.errgrob", envir = globalenv()), add = TRUE)
 
   s <- svgstring()
   grid.newpage()
