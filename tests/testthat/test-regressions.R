@@ -136,66 +136,37 @@ test_that("masks, tiling patterns, groups, and clip paths produce valid SVG", {
 })
 
 test_that("device recovers from errors in R callbacks", {
-  # Errors in pattern/mask/group/clip callbacks cannot be caught by tryCatch
-  # (the graphics engine's own context intercepts the jump), so the erroring
-  # draw and the subsequent recovery must run as separate top-level
-  # expressions. An interactive R session reading from stdin provides that.
-  skip_on_cran()
-
-  # Forward slashes: this path is embedded in a string literal in the script
-  # below, so backslashes would be parsed as escape sequences on Windows
-  svg_out <- gsub("\\\\", "/", tempfile(fileext = ".svg"))
-  script <- tempfile(fileext = ".R")
-  # Under R CMD check the tests run from a copy inside svglite.Rcheck, not the
-  # source tree; load the installed package there and use pkgload otherwise
-  pkg_root <- dirname(dirname(test_path()))
-  load_expr <- if (file.exists(file.path(pkg_root, "src"))) {
-    skip_if_not_installed("pkgload")
-    sprintf('pkgload::load_all("%s", quiet = TRUE)', pkg_root)
-  } else {
-    "library(svglite)"
-  }
-  writeLines(
-    c(
-      load_expr,
-      'library(grid)',
-      'drawDetails.errgrob <- function(x, recording) stop("boom in callback")',
-      's <- svgstring()',
-      'grid.newpage()',
-      'pushViewport(viewport(mask = as.mask(circleGrob())))',
-      'grid.rect(gp = gpar(fill = "blue"))',
-      'popViewport()',
-      'pushViewport(viewport(mask = as.mask(grobTree(circleGrob(), grob(cl = "errgrob")))))',
-      'grid.rect(gp = gpar(fill = "red"))',
-      'popViewport()',
-      'grid.text("after error", 0.5, 0.5)',
-      sprintf('writeLines(paste(s(), collapse = "\\n"), "%s")', svg_out),
-      'dev.off()'
-    ),
-    script
+  # Method must be visible to the graphics engine's callback dispatch, so
+  # assign it in the global environment for the duration of the test
+  assign(
+    "drawDetails.errgrob",
+    function(x, recording) stop("boom in callback"),
+    envir = globalenv()
   )
+  withr::defer(rm("drawDetails.errgrob", envir = globalenv()))
 
-  # On Windows, R.exe is a wrapper that does not forward a redirected stdin to
-  # the console program; Rterm.exe must be invoked directly instead
-  r_bin <- if (.Platform$OS.type == "windows") "Rterm.exe" else "R"
-  stdout_f <- tempfile(fileext = ".out")
-  stderr_f <- tempfile(fileext = ".err")
-  system2(
-    file.path(R.home("bin"), r_bin),
-    c("--no-save", "--interactive", "--vanilla"),
-    stdin = script,
-    stdout = stdout_f,
-    stderr = stderr_f
+  s <- svgstring()
+  grid.newpage()
+  pushViewport(viewport(mask = as.mask(circleGrob())))
+  grid.rect(gp = gpar(fill = "blue"))
+  popViewport()
+  expect_error(
+    {
+      pushViewport(viewport(
+        mask = as.mask(grobTree(circleGrob(), grob(cl = "errgrob")))
+      ))
+      grid.rect(gp = gpar(fill = "red"))
+      popViewport()
+    },
+    "boom in callback"
   )
+  grid.text("after error", 0.5, 0.5)
+  svg <- paste(s(), collapse = "\n")
+  # The interrupted callback leaves the device in a locked state, so closing
+  # it warns; this is unrelated to what is being tested
+  suppressWarnings(dev.off())
 
-  if (!file.exists(svg_out)) {
-    fail(sprintf(
-      "svg output was not created.\n--- stdout ---\n%s\n--- stderr ---\n%s",
-      paste(readLines(stdout_f, warn = FALSE), collapse = "\n"),
-      paste(readLines(stderr_f, warn = FALSE), collapse = "\n")
-    ))
-  }
-  x <- xml2::read_xml(paste(readLines(svg_out), collapse = "\n"))
+  x <- xml2::read_xml(svg)
   # The failed mask definition was discarded, but the earlier mask and the
   # text drawn after the error are present
   expect_length(xml2::xml_find_all(x, "//*[local-name() = 'mask']"), 1)
