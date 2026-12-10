@@ -1,6 +1,6 @@
 # Changelog
 
-## svglite (development version)
+## svglite 2.3.0
 
 - [`svglite()`](https://svglite.r-lib.org/reference/svglite.md) and
   [`svgstring()`](https://svglite.r-lib.org/reference/svgstring.md) now
