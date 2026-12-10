@@ -21,6 +21,7 @@ test_that("gradient with repeat extend produces a quoted spreadMethod attribute"
 })
 
 test_that("clip path records all glyphs, not just the first", {
+  skip_if_not(getRversion() >= "4.3.0", "Glyph rendering requires R >= 4.3.0")
   font_path <- systemfonts::match_fonts("sans")$path[[1]]
   font <- grDevices::glyphFont(font_path, 0, "sans", 400, "normal")
   gid <- systemfonts::shape_string("A", family = "sans")$shape$index
@@ -141,7 +142,9 @@ test_that("device recovers from errors in R callbacks", {
   # expressions. An interactive R session reading from stdin provides that.
   skip_on_cran()
 
-  svg_out <- tempfile(fileext = ".svg")
+  # Forward slashes: this path is embedded in a string literal in the script
+  # below, so backslashes would be parsed as escape sequences on Windows
+  svg_out <- gsub("\\\\", "/", tempfile(fileext = ".svg"))
   script <- tempfile(fileext = ".R")
   # Under R CMD check the tests run from a copy inside svglite.Rcheck, not the
   # source tree; load the installed package there and use pkgload otherwise
