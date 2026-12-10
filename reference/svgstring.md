@@ -194,7 +194,7 @@ s()
 #> </g>
 #> </svg>
 dev.off()
-#> agg_record_1c6f3e4b39cc 
+#> agg_record_1c9d32be878e 
 #>                       2 
 
 s <- svgstring()
@@ -277,6 +277,6 @@ s()
 #> </g>
 #> </svg>
 dev.off()
-#> agg_record_1c6f3e4b39cc 
+#> agg_record_1c9d32be878e 
 #>                       2 
 ```
