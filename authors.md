@@ -37,13 +37,13 @@ Source:
 [`DESCRIPTION`](https://github.com/r-lib/svglite/blob/main/DESCRIPTION)
 
 Wickham H, Henry L, Pedersen T, Luciani T, Decorde M, Lise V (2026).
-*svglite: An 'SVG' Graphics Device*. R package version 2.3.0,
+*svglite: An 'SVG' Graphics Device*. R package version 2.3.0.9000,
 <https://svglite.r-lib.org>.
 
     @Manual{,
       title = {svglite: An 'SVG' Graphics Device},
       author = {Hadley Wickham and Lionel Henry and Thomas Lin Pedersen and T Jake Luciani and Matthieu Decorde and Vaudor Lise},
       year = {2026},
-      note = {R package version 2.3.0},
+      note = {R package version 2.3.0.9000},
       url = {https://svglite.r-lib.org},
     }
